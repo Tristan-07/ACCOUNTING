@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COA & GAM Electronic Accounting System | ITELEC 101 - BSIT 3A</title>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+</head>
+<body>
+
+  <!-- =========================================================================
+       GLOBAL NAVIGATION TOP BAR (Awwwards Segment Six Inspo)
+       ========================================================================= -->
+  <nav class="global-navbar">
+    <div class="nav-brand-container" id="navBrandLogo">
+      <div class="nav-brand-logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 21h18M3 10h18M5 10v11M9 10v11M15 10v11M19 10v11M12 2L2 7h20L12 2z"/>
+        </svg>
+      </div>
+      <div class="nav-brand-text">
+        <h2>COA / GAM Electronic Accounting</h2>
+        <span>ITELEC 101 &bull; BSIT 3A</span>
+      </div>
+    </div>
+
+    <!-- Navigation View Switchers -->
+    <div class="nav-links-menu">
+      <button class="nav-link-btn active" id="btnNavHome" title="System Overview & Form Catalog">
+        <span class="nav-dot"></span>
+        <span>OVERVIEW</span>
+      </button>
+      <button class="nav-link-btn" id="btnNavAbout" title="System Specifications & Architecture">
+        <span class="nav-dot"></span>
+        <span>SPECIFICATIONS</span>
+      </button>
+      <!-- ONLY VISIBLE WHEN LOGGED IN -->
+      <button class="nav-link-btn" id="btnNavWorkspace" style="display: none;" title="Enter Accounting Workspace">
+        <span class="nav-dot"></span>
+        <span>WORKSPACE</span>
+      </button>
+    </div>
+
+    <!-- Auth & Supabase Section -->
+    <div class="nav-auth-section">
+      <div class="supabase-status-pill checking" id="supabaseStatusPill" title="Click to view Supabase connection details or SQL schema">
+        <span class="status-pulse-dot"></span>
+        <span id="supabaseStatusText">Supabase: Checking...</span>
+      </div>
+
+      <!-- Guest State Actions -->
+      <div id="navGuestActions" style="display: flex; gap: 8px;">
+        <button class="btn-nav-ghost" id="btnNavLogin">Sign In</button>
+        <button class="btn-nav-accent" id="btnNavRegister">Register</button>
+      </div>
+
+      <!-- Logged-in State Actions -->
+      <div id="navUserActions" style="display: none; align-items: center; gap: 10px;">
+        <div class="user-profile-badge">
+          <span class="user-avatar-dot"></span>
+          <span id="navUserDisplayName" style="font-weight: 600;">User</span>
+          <span class="user-role-tag" id="navUserRole">Officer</span>
+        </div>
+        <button class="btn-nav-ghost" id="btnNavLogout" style="color: #f87171; border-color: rgba(239, 68, 68, 0.35);">Sign Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       VIEW 1: HOMEPAGE / LANDING PAGE (Segment Six Dark Forest Green Inspo)
+       ========================================================================= -->
+  <div class="view-container active" id="viewHome">
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-pill-badge">
+        <span class="user-avatar-dot"></span> REPUBLIC OF THE PHILIPPINES &bull; COMMISSION ON AUDIT &bull; GAM FOR NGAS
+      </div>
+
+      <h1 class="hero-main-heading">
+        The Next-Generation Electronic<br>Government Accounting System
+      </h1>
+
+      <p class="hero-subheading">
+        A standardized, dynamic, and automated fiscal management platform built for <strong>ITELEC 101 - BSIT 3A</strong>. 
+        Generate, calculate, persist, and print pixel-perfect COA/GAM government forms with real-time Supabase Cloud synchronization.
+      </p>
+
+      <div class="hero-cta-buttons">
+        <button class="btn-hero-primary" id="btnHeroLaunchWorkspace">
+          <span>Enter Workspace</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-hero-secondary" id="btnHeroLearnMore">
+          <span>Specifications</span>
+        </button>
+        <button class="btn-hero-secondary" id="btnHeroCreateAccount">
+          <span>Create Account</span>
+        </button>
+      </div>
+
+      <!-- 3 Quick Highlight Cards -->
+      <div class="hero-stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-num">09</div>
+          <div class="stat-card-title">Official GAM Forms</div>
+          <div class="stat-card-desc">Complete coverage of Ledgers, Vouchers, Liquidation, Inventory Cards, and Procurement Orders.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-num">100%</div>
+          <div class="stat-card-title">Automated Math Engine</div>
+          <div class="stat-card-desc">Real-time line calculations, running balances, Debit/Credit balancing, and Pesos-in-Words generator.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-num">Cloud</div>
+          <div class="stat-card-title">Supabase &amp; Strict Auth</div>
+          <div class="stat-card-desc">Live PostgreSQL synchronization, enterprise Row-Level Security, and strict 5-rule password validation.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 Accounting Forms Interactive Showcase -->
+    <section class="showcase-section">
+      <div class="section-tag">CATALOG OF MODULES</div>
+      <h2 class="section-title">Explore the 9 Philippine Government Accounting Forms</h2>
+
+      <div class="forms-showcase-grid">
+        
+        <!-- Form 1: General Ledger -->
+        <div class="form-item-card" data-launch-form="app5_gl">
+          <div>
+            <div class="card-top-meta">
+              <span class="card-app-pill">Appendix 5</span>
+              <span class="card-category-tag">Ledgers</span>
+            </div>
+            <div class="card-title">General Ledger (GL)</div>
+            <div class="card-description">Summarizes all transactions per account title and UACS code; maintains running balance of assets, liabilities, and expenses.</div>
+          </div>
+          <div class="card-action-link">Open in Workspace &rarr;</div>
+        </div>
+
+        <!-- Form 2: Subsidiary Ledger -->
+        <div class="form-item-card" data-launch-form="app6_sl">
+          <div>
+            <div class="card-top-meta">
+              <span class="card-app-pill">Appendix 6</span>
+              <span class="card-category-tag">Ledgers</span>
+            </div>
+            <div class="card-title">Subsidiary Ledger (SL)</div>
+            <div class="card-description">Details individual vendor, customer, and employee balances supporting GL control accounts with GL/SL codes.</div>
+          </div>
+          <div class="card-action-link">Open in Workspace &rarr;</div>
+        </div>
+
+        <!-- Form 3: Disbursement Voucher -->
+        <div class="form-item-card" data-launch-form="app32_dv">
+          <div>
+            <div class="card-top-meta">
+              <span class="card-app-pill">Appendix 32</span>
+              <span class="card-category-tag">Vouchers</span>
+            </div>
+            <div class="card-title">Disbursement Voucher (DV)</div>
+            <div class="card-description">Processes government disbursements, payment modes (MDS, ADA), and verifies Debit = Credit balance in real-time.</div>
+          </div>
+          <div class="card-action-link">Open in Workspace &rarr;</div>
+        </div>
+
+        <!-- Form 4: Journal Entry Voucher -->
+        <div class="form-item-card" data-launch-form="app36_jev">
+          <div>
+            <div class="card-top-meta">
+              <span class="card-app-pill">Appendix 36</span>
+              <span class="card-category-tag">Vouchers</span>
+            </div>
+            <div class="card-title">Journal Entry Voucher (JEV)</div>
+            <div class="card-description">Book of original entry to record accounting adjustments and fiscal transactions with debit/credit balance indicators.</div>
+          </div>
+          <div class="card-action-link">Open in Workspace &rarr;</div>
+        </div>
+
+        <!-- Form 5: Liquidation Report -->
+        <div class="form-item-card" data-launch-form="app44_lr">
+          <div>
+            <div class="card-top-meta">
+              <span class="card-app-pill">Appendix 44</span>
+              <span class="card-category-tag">Liquidation</span>
+            </div>
+            <div class="card-title">Liquidation Report (LR)</div>
+            <div class="card-description">Liquidates official travel and operating cash advances; automatically calculates amounts refunded or reimbursed.</div>
+          </div>
+          <div class="card-action-link">Open in Workspace &rarr;</div>
+        </div>
+
+        <!-- Form 6: Supplies Ledger Card -->
+        <div class="form-item-card" data-launch-form="app57_slc">
+          <div>
+            <div class="card-top-meta">
+              <span class="card-app-pill">Appendix 57</span>
+              <span class="card-category-tag">Inventory</span>
+            </div>
+            <div class="card-title">Supplies Ledger Card (SLC)</div>
+            <div class="card-description">Accounting stock card tracking receipts, issues, unit costs, and weighted average balance value of supplies.</div>
+          </div>
+          <div class="card-action-link">Open in Workspace &rarr;</div>
+        </div>
+
+        <!-- Form 7: Stock Card -->
+        <div class="form-item-card" data-launch-form="app58_sc">
+          <div>
+            <div class="card-top-meta">
+              <span class="card-app-pill">Appendix 58</span>
+              <span class="card-category-tag">Inventory</span>
+            </div>
+            <div class="card-title">Stock Card (SC)</div>
+            <div class="card-description">Property & Supply warehouse ledger monitoring physical quantities of inventory received, issued, and on hand.</div>
+          </div>
+          <div class="card-action-link">Open in Workspace &rarr;</div>
+        </div>
+
+        <!-- Form 8: Purchase Request -->
+        <div class="form-item-card" data-launch-form="app60_pr">
+          <div>
+            <div class="card-top-meta">
+              <span class="card-app-pill">Appendix 60</span>
+              <span class="card-category-tag">Procurement</span>
+            </div>
+            <div class="card-title">Purchase Request (PR)</div>
+            <div class="card-description">End-user unit requisition of goods, office supplies, or IT equipment with automatic grand cost summation.</div>
+          </div>
+          <div class="card-action-link">Open in Workspace &rarr;</div>
+        </div>
+
+        <!-- Form 9: Purchase Order -->
+        <div class="form-item-card" data-launch-form="app61_po">
+          <div>
+            <div class="card-top-meta">
+              <span class="card-app-pill">Appendix 61</span>
+              <span class="card-category-tag">Procurement</span>
+            </div>
+            <div class="card-title">Purchase Order (PO)</div>
+            <div class="card-description">Contract with winning supplier featuring penalty clause, delivery terms, and automatic Pesos-to-Words generator.</div>
+          </div>
+          <div class="card-action-link">Open in Workspace &rarr;</div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- =========================================================================
+       VIEW 2: ABOUT THIS SYSTEM
+       ========================================================================= -->
+  <div class="view-container" id="viewAbout">
+    <div class="about-container">
+      
+      <div class="about-card">
+        <div class="section-tag">ACADEMIC CAPSTONE SPECIFICATIONS</div>
+        <h3>Philippine Government Accounting System Architecture</h3>
+        <p>
+          This electronic system was conceptualized, designed, and engineered as the final comprehensive project for 
+          <strong>ITELEC 101 - BSIT 3A</strong>. The objective set by the instructor was to construct an enterprise-ready, 
+          dynamic, and PDF-printable application digitizing the official accounting forms mandated by the 
+          <strong>Commission on Audit (COA)</strong> and the <strong>Government Accounting Manual (GAM) for National Government Agencies (NGAs)</strong>.
+        </p>
+        <blockquote style="background: rgba(0,0,0,0.3); border-left: 4px solid #10b981; padding: 12px 18px; border-radius: 4px; font-style: italic; color: #a7f3d0; margin: 15px 0;">
+          "Sa Project ninyo, you will use the provided forms, para ma generate using either Appscript or HTML, the purpose is to let the form be dynamic, editable, and ma print in PDF."
+        </blockquote>
+      </div>
+
+      <div class="about-card">
+        <h3>Core Architectural Capabilities</h3>
+        <p>
+          1. <strong>Strict High-Fidelity Form Layouts:</strong> Every table, header, bordered box, and signature section strictly conforms to the exact official layout prescribed in Volume II of the Philippine GAM.
+        </p>
+        <p>
+          2. <strong>Automated Math &amp; Fiscal Balancing Engine:</strong> The system automatically calculates transaction totals, updates running inventory and ledger balances, continuously audits debit/credit equilibrium on vouchers, and converts numeric currency into formal English words representation.
+        </p>
+        <p>
+          3. <strong>Pixel-Perfect PDF Generation:</strong> Uses strict <code>@media print</code> cascading stylesheets to produce crisp, publication-grade PDF documents on standard A4 or Letter sizes, automatically stripping screen controls, navigation bars, and inputs.
+        </p>
+        <p>
+          4. <strong>Supabase PostgreSQL Cloud Integration:</strong> Connects to a live Supabase database with Row-Level Security (RLS) policies, enabling seamless cloud persistence, historical retrieval, and cross-platform synchronization.
+        </p>
+        <p>
+          5. <strong>Enterprise Strict Password Verification:</strong> Enforces rigorous 5-point password complexity (8+ characters, uppercase, lowercase, numbers, and special symbols) with real-time feedback.
+        </p>
+        
+        <div class="tech-stack-chips">
+          <span class="tech-chip">HTML5 Semantic Architecture</span>
+          <span class="tech-chip">CSS3 Flexbox &amp; Grid</span>
+          <span class="tech-chip">Awwwards-Inspired UI</span>
+          <span class="tech-chip">Vanilla JavaScript (ES6+)</span>
+          <span class="tech-chip">Supabase PostgreSQL</span>
+          <span class="tech-chip">Google Apps Script</span>
+          <span class="tech-chip">COA / GAM Compliance</span>
+          <span class="tech-chip">Strict Auth Entropy</span>
+        </div>
+      </div>
+
+      <div class="about-card" style="text-align: center;">
+        <h3 style="justify-content: center;">Project Metadata &amp; Credits</h3>
+        <p style="margin-bottom: 6px;"><strong>Course:</strong> ITELEC 101 - IT Elective 1</p>
+        <p style="margin-bottom: 6px;"><strong>Degree Program:</strong> Bachelor of Science in Information Technology (BSIT)</p>
+        <p style="margin-bottom: 6px;"><strong>Year &amp; Section:</strong> 3rd Year - Section 3A</p>
+        <p style="margin-bottom: 20px;"><strong>Topic:</strong> Electronic Government Accounting Information Systems (AIS)</p>
+        <button class="btn-hero-primary" id="btnAboutGoWorkspace" style="margin: 0 auto;">
+          <span>Enter Workspace</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 3: AUTHENTICATION (Login & Registration with STRICT PASSWORD RULES)
+       ========================================================================= -->
+  <div class="view-container" id="viewAuth">
+    <div class="auth-page-container">
+      <div class="auth-card-box">
+        
+        <!-- Auth View Switcher Tabs -->
+        <div class="auth-header-tabs">
+          <button class="auth-tab-btn active" id="tabAuthLogin">Sign In</button>
+          <button class="auth-tab-btn" id="tabAuthRegister">Register Account</button>
+        </div>
+
+        <!-- 1. LOGIN FORM -->
+        <form id="formLogin">
+          <div class="auth-form-group">
+            <label class="auth-label">Email Address</label>
+            <div class="auth-input-wrapper">
+              <input type="email" class="auth-input" id="loginEmail" placeholder="e.g. instructor@itelec101.edu.ph" required>
+            </div>
+          </div>
+
+          <div class="auth-form-group">
+            <label class="auth-label">Password</label>
+            <div class="auth-input-wrapper">
+              <input type="password" class="auth-input" id="loginPassword" placeholder="Enter your password" required>
+              <button type="button" class="auth-toggle-pwd" id="toggleLoginPwd" title="Show / Hide Password">👁️</button>
+            </div>
+          </div>
+
+          <button type="submit" class="auth-btn-submit" id="btnSubmitLogin">
+            Sign In &amp; Access System &rarr;
+          </button>
+
+          <div style="display:flex; align-items:center; gap:10px; margin:14px 0; color:#6b7280; font-size:8pt;">
+            <span style="flex:1; height:1px; background:rgba(255,255,255,0.12);"></span>
+            <span>OR</span>
+            <span style="flex:1; height:1px; background:rgba(255,255,255,0.12);"></span>
+          </div>
+
+          <button type="button" class="auth-btn-submit" id="btnGoogleLogin" style="background:#ffffff; color:#1f2937; display:flex; align-items:center; justify-content:center; gap:10px; border:1px solid #d1d5db;">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <!-- Quick Test Demo Logins for Instructor -->
+          <div class="auth-demo-helper">
+            <div style="margin-bottom: 6px; font-weight: 600; color: #d1d5db;">Quick Fill Demo Accounts for Instructor:</div>
+            <div>
+              <span class="demo-account-pill" id="demoInstructor">Instructor (Admin123?!)</span>
+              <span class="demo-account-pill" id="demoStudent">Student (Student123?!)</span>
+            </div>
+          </div>
+        </form>
+
+        <!-- 2. REGISTRATION FORM WITH STRICT PASSWORD VALIDATION -->
+        <form id="formRegister" style="display: none;">
+          <div class="auth-form-group">
+            <label class="auth-label">Full Name</label>
+            <div class="auth-input-wrapper">
+              <input type="text" class="auth-input" id="regFullName" placeholder="e.g. Juan M. Dela Cruz" required>
+            </div>
+          </div>
+
+          <div class="auth-form-group">
+            <label class="auth-label">Official Email Address</label>
+            <div class="auth-input-wrapper">
+              <input type="email" class="auth-input" id="regEmail" placeholder="e.g. juan@agency.gov.ph" required>
+            </div>
+          </div>
+
+          <div class="auth-form-group">
+            <label class="auth-label">Government Agency / Academic Unit</label>
+            <div class="auth-input-wrapper">
+              <input type="text" class="auth-input" id="regAgency" placeholder="e.g. Bataan Peninsula State University">
+            </div>
+          </div>
+
+          <div class="auth-form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label class="auth-label">Department / Office</label>
+              <div class="auth-input-wrapper">
+                <input type="text" class="auth-input" id="regDepartment" placeholder="e.g. Accounting Division">
+              </div>
+            </div>
+            <div>
+              <label class="auth-label">System Role</label>
+              <div class="auth-input-wrapper">
+                <select class="auth-input" id="regRole">
+                  <option value="accounting_staff">Accounting Staff</option>
+                  <option value="reviewer">Reviewer</option>
+                  <option value="approver">Approver</option>
+                  <option value="accountant">Accountant / Posting Officer</option>
+                  <option value="auditor">Auditor / Viewer (Read-Only)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-form-group">
+            <label class="auth-label">Password (Strict 5-Rule Complexity)</label>
+            <div class="auth-input-wrapper">
+              <input type="password" class="auth-input" id="regPassword" placeholder="Create strict password" required>
+              <button type="button" class="auth-toggle-pwd" id="toggleRegPwd" title="Show / Hide Password">👁️</button>
+            </div>
+
+            <!-- STRICT PASSWORD LIVE CHECKLIST & METER -->
+            <div class="password-criteria-box">
+              <div class="criteria-title">
+                <span>Password Requirements</span>
+                <span id="pwdStrengthLabel" style="color: #ef4444; font-weight: 700;">Very Weak</span>
+              </div>
+              
+              <!-- Strength Progress Bar -->
+              <div class="strength-bar-track">
+                <div class="strength-bar-fill" id="pwdStrengthBar"></div>
+              </div>
+
+              <!-- 5 Strict Criteria -->
+              <div class="criteria-list">
+                <div class="criterion-item" id="critLength">
+                  <span class="criterion-icon">&bull;</span>
+                  <span>At least 8 characters length</span>
+                </div>
+                <div class="criterion-item" id="critUpper">
+                  <span class="criterion-icon">&bull;</span>
+                  <span>At least one uppercase letter (A-Z)</span>
+                </div>
+                <div class="criterion-item" id="critLower">
+                  <span class="criterion-icon">&bull;</span>
+                  <span>At least one lowercase letter (a-z)</span>
+                </div>
+                <div class="criterion-item" id="critNumber">
+                  <span class="criterion-icon">&bull;</span>
+                  <span>At least one numeric digit (0-9)</span>
+                </div>
+                <div class="criterion-item" id="critSpecial">
+                  <span class="criterion-icon">&bull;</span>
+                  <span>At least one special symbol (?!@#$%^&amp;*...)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-form-group">
+            <label class="auth-label">Confirm Password</label>
+            <div class="auth-input-wrapper">
+              <input type="password" class="auth-input" id="regConfirmPassword" placeholder="Re-type your password" required>
+            </div>
+            <div id="pwdMatchFeedback" style="font-size: 8pt; margin-top: 4px; display: none;"></div>
+          </div>
+
+          <button type="submit" class="auth-btn-submit" id="btnSubmitRegister">
+            Create Account &amp; Enter System &rarr;
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 4: ACCOUNTING FORMS WORKSPACE (Full 9 Forms Engine)
+       ========================================================================= -->
+  <div class="view-container" id="viewWorkspace">
+
+    <!-- Application Body Layout -->
+    <div class="app-body">
+      
+      <!-- Left Navigation Sidebar -->
+      <aside class="app-sidebar">
+        
+        <!-- Group 1: Everyday Work -->
+        <div class="nav-category">
+          <div class="sidebar-heading">Everyday Work</div>
+          <a href="#" class="sidebar-module-btn" id="btnNavDashboard">
+            <span>Dashboard</span>
+            <span class="nav-badge" style="background:#0f766e;color:#ffffff;">LIVE</span>
+          </a>
+          <a href="#" class="sidebar-module-btn" id="btnNavTransactions">
+            <span>Transactions</span>
+            <span class="nav-badge" style="background:#0d2b45;color:#ffffff;">DB</span>
+          </a>
+          <a href="#" class="sidebar-module-btn" id="btnNavRecordsCenter">
+            <span>Records Center</span>
+            <span class="nav-badge" style="background:#0d2b45;color:#ffffff;">REC</span>
+          </a>
+          <a href="#" class="sidebar-module-btn" id="btnNavApprovals">
+            <span>Approval Center</span>
+            <span class="nav-badge" id="approvalsPendingBadge" style="background:#b45309;color:#ffffff;">0</span>
+          </a>
+        </div>
+
+        <!-- Group 2: Ledgers & Reports -->
+        <div class="nav-category">
+          <div class="sidebar-heading">Ledgers &amp; Reports</div>
+          <a href="#" class="sidebar-module-btn" id="btnNavGLView">
+            <span>General Ledger (Posted)</span>
+            <span class="nav-badge" style="background:#0f766e;color:#ffffff;">GL</span>
+          </a>
+          <a href="#" class="sidebar-module-btn" id="btnNavSLView">
+            <span>Subsidiary Ledger (Posted)</span>
+            <span class="nav-badge" style="background:#0f766e;color:#ffffff;">SL</span>
+          </a>
+          <a href="#" class="sidebar-module-btn" id="btnNavLRView">
+            <span>Liquidation Report (DB)</span>
+            <span class="nav-badge" style="background:#0f766e;color:#ffffff;">LR</span>
+          </a>
+          <a href="#" class="sidebar-module-btn" id="btnNavInventory">
+            <span>Inventory Management</span>
+            <span class="nav-badge" style="background:#0d2b45;color:#ffffff;">INV</span>
+          </a>
+          <a href="#" class="sidebar-module-btn" id="btnNavReports">
+            <span>Reports Center</span>
+            <span class="nav-badge" style="background:#0d2b45;color:#ffffff;">RPT</span>
+          </a>
+        </div>
+
+        <!-- Group 3: Administration -->
+        <div class="nav-category">
+          <div class="sidebar-heading">Administration</div>
+          <a href="#" class="sidebar-module-btn" id="btnNavAudit">
+            <span>Audit Trail</span>
+            <span class="nav-badge" style="background:#334155;color:#ffffff;">LOG</span>
+          </a>
+          <a href="#" class="sidebar-module-btn" id="btnNavUsers">
+            <span>User Management</span>
+            <span class="nav-badge" style="background:#334155;color:#ffffff;">USR</span>
+          </a>
+          <a href="#" class="sidebar-module-btn" id="btnNavSettings">
+            <span>System Settings</span>
+            <span class="nav-badge" style="background:#334155;color:#ffffff;">CFG</span>
+          </a>
+
+          <div class="sidebar-action-group">
+            <button type="button" class="sidebar-action-btn pdf-btn" id="btnSidebarDownloadPdf" title="Save or Download current form/report as PDF">Save / PDF</button>
+            <button type="button" class="sidebar-action-btn" id="btnSidebarPrint" title="Print current form or view">Print</button>
+          </div>
+
+          <div style="padding: 8px 14px 4px;">
+            <button type="button" class="sidebar-action-btn" id="btnToggleManualForms" style="width:100%; display:flex; justify-content:space-between; align-items:center; padding:8px 10px;" aria-expanded="false" aria-controls="manualFormsSection">
+              <span>Manual Paper Forms (9)</span>
+              <span id="manualFormsArrow">&#9656;</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="manualFormsSection" style="display: none;">
+          <div class="sidebar-section-divider">Manual Forms Navigation</div>
+
+        <!-- Ledgers Category (Manual Direct-to-Paper Forms) -->
+        <div class="nav-category">
+          <div class="sidebar-heading">Manual Paper Forms (Direct)</div>
+          <a href="#" class="nav-item active" data-form="app5_gl">
+            <span>General Ledger (Manual)</span>
+            <span class="nav-badge">App. 5</span>
+          </a>
+          <a href="#" class="nav-item" data-form="app6_sl">
+            <span>Subsidiary Ledger (Manual)</span>
+            <span class="nav-badge">App. 6</span>
+          </a>
+        </div>
+
+        <!-- Vouchers Category -->
+        <div class="nav-category">
+          <div class="sidebar-heading">Payment &amp; Journal Vouchers</div>
+          <a href="#" class="nav-item" data-form="app32_dv">
+            <span>Disbursement Voucher (DV)</span>
+            <span class="nav-badge">App. 32</span>
+          </a>
+          <a href="#" class="nav-item" data-form="app35_rci">
+            <span>Report of Checks Issued (RCI)</span>
+            <span class="nav-badge">App. 35</span>
+          </a>
+          <a href="#" class="nav-item" data-form="app36_jev">
+            <span>Journal Entry Voucher (JEV)</span>
+            <span class="nav-badge">App. 36</span>
+          </a>
+        </div>
+
+        <!-- Liquidation Category -->
+        <div class="nav-category">
+          <div class="sidebar-heading">Cash Advance &amp; Liquidation</div>
+          <a href="#" class="nav-item" data-form="app44_lr">
+            <span>Liquidation Report</span>
+            <span class="nav-badge">App. 44</span>
+          </a>
+        </div>
+
+        <!-- Inventory Category -->
+        <div class="nav-category">
+          <div class="sidebar-heading">Supplies &amp; Inventory</div>
+          <a href="#" class="nav-item" data-form="app57_slc">
+            <span>Supplies Ledger Card (SLC)</span>
+            <span class="nav-badge">App. 57</span>
+          </a>
+          <a href="#" class="nav-item" data-form="app58_sc">
+            <span>Stock Card (SC)</span>
+            <span class="nav-badge">App. 58</span>
+          </a>
+        </div>
+
+        <!-- Procurement Category -->
+        <div class="nav-category">
+          <div class="sidebar-heading">Procurement &amp; Purchasing</div>
+          <a href="#" class="nav-item" data-form="app60_pr">
+            <span>Purchase Request (PR)</span>
+            <span class="nav-badge">App. 60</span>
+          </a>
+          <a href="#" class="nav-item" data-form="app61_po">
+            <span>Purchase Order (PO)</span>
+            <span class="nav-badge">App. 61</span>
+          </a>
+        </div>
+        </div>
+
+      </aside>
+
+      <!-- Main Content Stage -->
+      <main class="app-main">
+        <!-- Mobile Navigation Bar -->
+        <div class="screen-only" style="display:flex; justify-content:space-between; align-items:center; padding:6px 14px; background:#ffffff; border-bottom:1px solid #e2e8f0;">
+          <button type="button" class="mobile-sidebar-btn" id="btnMobileSidebar">&#9776; Menu</button>
+          <span style="font-size:8pt; color:#64748b; font-weight:600;" id="workspaceBreadcrumb">Workspace</span>
+        </div>
+        
+        <!-- Form Actions Toolbar -->
+        <div class="form-actions-toolbar">
+          <div class="toolbar-left">
+            <button class="btn btn-outline" id="btnWorkspaceBackHome" title="Return to System Overview" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 600;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              <span>Overview</span>
+            </button>
+            <div class="current-form-badge">
+              <span class="current-appendix" id="currentAppendix">Appendix 5</span>
+              <span class="current-title" id="currentTitle">General Ledger</span>
+            </div>
+            <div id="statusBalance"></div>
+          </div>
+
+          <div class="toolbar-right">
+            <button class="btn btn-outline" id="btnSqlModal" title="View & Copy SQL Query to create Supabase tables">
+              <span>SQL Schema</span>
+            </button>
+            <button class="btn btn-outline" id="btnRecordsModal" title="View previously saved form records">
+              <span>Saved Records</span>
+            </button>
+            <button class="btn btn-outline" id="btnExportModal" title="Export or Import JSON database">
+              <span>Backup &amp; Restore</span>
+            </button>
+            <button class="btn btn-outline" id="btnLoadSample" title="Populate realistic Philippine Government sample data">
+              <span>Load Sample</span>
+            </button>
+            <button class="btn btn-outline" id="btnClear" title="Clear all fields to a blank form">
+              <span>Clear</span>
+            </button>
+            <button class="btn btn-outline" id="btnSave" title="Save this form to local browser cache">
+              <span>Save Local</span>
+            </button>
+            <button class="btn btn-success" id="btnSaveCloud" title="Save this form to Supabase Cloud Database">
+              <span>Save to Cloud</span>
+            </button>
+            <button class="btn btn-print" id="btnPrint" title="Print form or save directly to PDF">
+              <span>Print / Save to PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable Form Viewport -->
+        <div class="form-viewport" id="formViewport">
+          <div class="form-sheet-container" id="formContainer">
+            <!-- Dynamically Injected Form HTML -->
+          </div>
+        </div>
+
+        <!-- Live Accounting Dashboard Panel (Phase 9) -->
+        <div class="tx-panel" id="dashboardView">
+          <div class="tx-header-bar">
+            <div>
+              <h2>Live Accounting Dashboard</h2>
+              <p>Real-time transaction metrics, approvals, and activity from Supabase</p>
+            </div>
+            <div class="dash-quick-actions">
+              <button class="btn btn-success" id="btnDashNewTx">+ New Transaction</button>
+              <button class="btn btn-primary" id="btnDashGenerateRCI" title="Automatically pull all Disbursement Vouchers from Supabase into Report of Checks Issued (Appendix 35)">Generate RCI (App. 35)</button>
+              <button class="btn btn-primary" id="btnDashGenerateLR" title="Generate Appendix 44 Liquidation Report from Supabase">Generate LR (App. 44)</button>
+              <button class="btn btn-primary" id="btnDashGenerateGL" title="Generate Appendix 5 General Ledger from Dashboard & Posted data">Generate GL (App. 5)</button>
+              <button class="btn btn-primary" id="btnDashGenerateSL" title="Generate Appendix 6 Subsidiary Ledger from Dashboard & Posted data">Generate SL (App. 6)</button>
+              <button class="btn btn-outline" id="btnDashApprovals">Approval Queue</button>
+              <button class="btn btn-outline" id="btnDashGL">Posted GL</button>
+              <select class="tx-select" id="dashFiscalYear">
+                <option value="">All Fiscal Years</option>
+                <option value="2026" selected>FY 2026</option>
+                <option value="2025">FY 2025</option>
+              </select>
+              <button class="btn btn-outline" id="btnRefreshDashboard">Refresh</button>
+            </div>
+          </div>
+
+          <div id="dashAttentionSection"></div>
+
+          <div class="kpi-grid" id="dashKpiGrid"></div>
+
+          <div class="dash-two-col">
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h4>Transactions by Type</h4>
+                <span>COA / GAM Appendices</span>
+              </div>
+              <table class="tx-table"><thead><tr><th>Document Type</th><th style="text-align:right;">Count</th><th style="text-align:right;">Total Amount</th></tr></thead><tbody id="dashByTypeBody"></tbody></table>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h4>Transactions by Month</h4>
+                <span>Monthly Volume</span>
+              </div>
+              <table class="tx-table"><thead><tr><th>Month</th><th style="text-align:right;">Count</th><th style="text-align:right;">Total Amount</th></tr></thead><tbody id="dashByMonthBody"></tbody></table>
+            </div>
+          </div>
+
+          <div class="dash-two-col">
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h4>Recent Transactions</h4>
+                <span>Latest 8 Entries</span>
+              </div>
+              <table class="tx-table"><thead><tr><th>Doc No.</th><th>Date</th><th>Status</th><th style="text-align:right;">Amount</th></tr></thead><tbody id="dashRecentTxBody"></tbody></table>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h4>Recent Audit Activities</h4>
+                <span>Append-Only Log</span>
+              </div>
+              <table class="tx-table"><thead><tr><th>Timestamp</th><th>Table</th><th>Action</th></tr></thead><tbody id="dashRecentActBody"></tbody></table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reports Center Panel (Phase 9) -->
+        <div class="tx-panel" id="reportsCenterView">
+          <div class="tx-header-bar">
+            <div>
+              <h2>Accounting Reports Center</h2>
+              <p>Generate, preview, export (CSV), and print official financial &amp; procurement summaries</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" id="btnGenerateReport">Generate Report</button>
+              <button class="btn btn-success" id="btnExportReportCsv">Export CSV</button>
+              <button class="btn btn-outline" id="btnExportReportSheet" style="display:none;">Send to Google Sheet</button>
+              <button class="btn btn-print" id="btnPrintReport">Print / PDF</button>
+            </div>
+          </div>
+          <div class="tx-filters-bar">
+            <select class="tx-select" id="rptTypeSelect" style="min-width:260px;">
+              <option value="gl_report">General Ledger Report (Posted)</option>
+              <option value="sl_report">Subsidiary Ledger Report (Posted)</option>
+              <option value="dv_summary">Disbursement Summary (Appendix 32)</option>
+              <option value="rci_summary">Report of Checks Issued (Appendix 35)</option>
+              <option value="jev_summary">Journal Entry Summary (Appendix 36)</option>
+              <option value="lr_summary">Liquidation Summary (Appendix 44)</option>
+              <option value="slc_summary">Supplies Inventory Report (Appendix 57)</option>
+              <option value="sc_summary">Stock Movement Report (Appendix 58)</option>
+              <option value="pr_summary">Purchase Request Summary (Appendix 60)</option>
+              <option value="po_summary">Purchase Order Summary (Appendix 61)</option>
+            </select>
+            <input type="date" class="tx-input" id="rptDateFrom" title="Date From">
+            <input type="date" class="tx-input" id="rptDateTo" title="Date To">
+            <select class="tx-select" id="rptFiscalYear">
+              <option value="">All Years</option>
+              <option value="2026" selected>FY 2026</option>
+              <option value="2025">FY 2025</option>
+            </select>
+          </div>
+          <div class="tx-table-card" id="reportPreviewCard" style="padding:16px;">
+            <p style="color:#64748b; text-align:center; padding:24px;">Select a report and click <strong>Generate Report</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Audit Trail Panel (Phase 10) -->
+        <div class="tx-panel" id="auditTrailView">
+          <div class="tx-header-bar">
+            <div>
+              <h2>Append-Only Audit Trail</h2>
+              <p>Immutable log of transaction creations, edits, status transitions, and postings</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <select class="tx-select" id="auditActionFilter">
+                <option value="">All Actions</option>
+                <option value="INSERT">INSERT</option>
+                <option value="UPDATE">UPDATE</option>
+                <option value="DELETE">DELETE</option>
+              </select>
+              <button class="btn btn-outline" id="btnRefreshAudit">Refresh</button>
+            </div>
+          </div>
+          <div class="tx-table-card">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Table</th>
+                  <th>Action</th>
+                  <th>Performed By</th>
+                  <th>Record ID</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody">
+                <tr><td colspan="6" style="text-align:center; padding:30px; color:#64748b;">Loading audit logs...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- User Management Panel (Phase 10) -->
+        <div class="tx-panel" id="usersView">
+          <div class="tx-header-bar">
+            <div>
+              <h2>User &amp; Role Management</h2>
+              <p>Manage institutional user roles and account activation (Administrator Access)</p>
+            </div>
+            <button class="btn btn-outline" id="btnRefreshUsers">Refresh</button>
+          </div>
+          <div class="tx-table-card">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Agency / Department</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <tr><td colspan="6" style="text-align:center; padding:30px; color:#64748b;">Loading user profiles...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- System Settings Panel (Phase 10) -->
+        <div class="tx-panel" id="settingsView">
+          <div class="tx-header-bar">
+            <div>
+              <h2>System Settings &amp; Accounting Periods</h2>
+              <p>Manage fiscal accounting periods (open/closed) and reference UACS Chart of Accounts</p>
+            </div>
+            <button class="btn btn-outline" id="btnRefreshSettings">Refresh</button>
+          </div>
+          <div class="tx-table-card" style="padding:14px;">
+            <h4 style="margin:0 0 10px; font-size:9.5pt;">Accounting Periods (Posting Lock Control)</h4>
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>Fiscal Year</th>
+                  <th>Period</th>
+                  <th>Start Date</th>
+                  <th>End Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="periodsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Records Management Center Panel (Phase 8) -->
+        <div class="tx-panel" id="recordsCenterView">
+          <div class="tx-header-bar">
+            <div>
+              <h2>Records Management Center</h2>
+              <p>Search, filter, sort, preview, and print official accounting records from Supabase</p>
+            </div>
+            <button class="btn btn-outline" id="btnRefreshRecordsCenter">Refresh</button>
+          </div>
+
+          <!-- Category Tabs -->
+          <div style="display:flex; flex-wrap:wrap; gap:6px;" id="rcCategoryTabs">
+            <button class="btn btn-primary rc-tab active" data-forms="">All Transactions</button>
+            <button class="btn btn-outline rc-tab" data-forms="app32_dv">Disbursements (DV)</button>
+            <button class="btn btn-outline rc-tab" data-forms="app36_jev">Journal Entries (JEV)</button>
+            <button class="btn btn-outline rc-tab" data-forms="app44_lr">Liquidations (LR)</button>
+            <button class="btn btn-outline rc-tab" data-forms="app5_gl,app6_sl">Ledgers (GL/SL)</button>
+            <button class="btn btn-outline rc-tab" data-forms="app57_slc,app58_sc">Inventory (SLC/SC)</button>
+            <button class="btn btn-outline rc-tab" data-forms="app60_pr">Purchase Requests</button>
+            <button class="btn btn-outline rc-tab" data-forms="app61_po">Purchase Orders</button>
+          </div>
+
+          <div class="tx-filters-bar">
+            <input type="text" class="tx-input" id="rcSearch" placeholder="Search Doc No., Payee/Supplier, Description..." style="min-width:220px; flex:1;">
+            <input type="date" class="tx-input" id="rcDateFrom" title="Date From">
+            <input type="date" class="tx-input" id="rcDateTo" title="Date To">
+            <select class="tx-select" id="rcYear">
+              <option value="">All Years</option>
+              <option value="2026" selected>FY 2026</option>
+              <option value="2025">FY 2025</option>
+            </select>
+            <select class="tx-select" id="rcStatus">
+              <option value="">All Statuses</option>
+              <option value="Draft">Draft</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Approved">Approved</option>
+              <option value="Posted">Posted</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <select class="tx-select" id="rcCreator">
+              <option value="">All Creators</option>
+            </select>
+            <select class="tx-select" id="rcSort">
+              <option value="transaction_date:desc">Sort: Date (Newest)</option>
+              <option value="transaction_date:asc">Sort: Date (Oldest)</option>
+              <option value="total_amount:desc">Sort: Amount (High-Low)</option>
+              <option value="total_amount:asc">Sort: Amount (Low-High)</option>
+              <option value="document_no:asc">Sort: Doc No. (A-Z)</option>
+            </select>
+          </div>
+
+          <div class="tx-table-card">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>Document No.</th>
+                  <th>Appendix</th>
+                  <th>Date</th>
+                  <th>Payee / Supplier</th>
+                  <th>Description</th>
+                  <th>Creator</th>
+                  <th style="text-align:right;">Amount</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="rcTableBody">
+                <tr><td colspan="9" style="text-align:center; padding:30px; color:#64748b;">Loading records...</td></tr>
+              </tbody>
+            </table>
+            <div class="tx-pagination">
+              <span id="rcPageInfo">Page 1 of 1 (0 records)</span>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-outline" id="btnRcPrev" style="padding:4px 10px;">&laquo; Prev</button>
+                <button class="btn btn-outline" id="btnRcNext" style="padding:4px 10px;">Next &raquo;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Posted General Ledger Panel -->
+        <div class="tx-panel" id="glLedgerView">
+          <div class="tx-header-bar">
+            <div>
+              <h2>General Ledger (Posted Entries)</h2>
+              <p>Aggregated exclusively from Posted transactions — never includes Drafts</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline" id="btnRefreshGL">Refresh</button>
+              <button class="btn btn-primary" id="btnOpenManualGL" title="Open blank/draft Appendix 5 directly for manual paper encoding">Manual Paper GL (App. 5)</button>
+              <button class="btn btn-success" id="btnGenerateApp5FromGL">Generate App. 5 from Posted</button>
+            </div>
+          </div>
+          <div class="tx-filters-bar">
+            <select class="tx-select" id="glFilterUacs" style="min-width:260px;">
+              <option value="">All UACS Accounts</option>
+            </select>
+            <select class="tx-select" id="glFilterFund">
+              <option value="">All Fund Clusters</option>
+              <option value="01 - Regular Agency Fund">01 - Regular Agency Fund</option>
+              <option value="05 - Internally Generated Funds">05 - Internally Generated Funds</option>
+              <option value="07 - Trust Receipts">07 - Trust Receipts</option>
+            </select>
+            <input type="date" class="tx-input" id="glDateFrom" title="From Date">
+            <input type="date" class="tx-input" id="glDateTo" title="To Date">
+          </div>
+          <div class="tx-table-card">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>UACS</th>
+                  <th>Account Title</th>
+                  <th>Ref. Doc No.</th>
+                  <th>Particulars</th>
+                  <th style="text-align:right;">Debit</th>
+                  <th style="text-align:right;">Credit</th>
+                  <th style="text-align:right;">Running Balance</th>
+                </tr>
+              </thead>
+              <tbody id="glTableBody">
+                <tr><td colspan="8" style="text-align:center; padding:30px; color:#64748b;">Select filters or click Refresh to view posted GL entries.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Posted Subsidiary Ledger Panel -->
+        <div class="tx-panel" id="slLedgerView">
+          <div class="tx-header-bar">
+            <div>
+              <h2>Subsidiary Ledger (Posted Entries)</h2>
+              <p>Detailed payee, supplier, and employee sub-account balances from Posted transactions</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-outline" id="btnRefreshSL">Refresh</button>
+              <button class="btn btn-success" id="btnGenerateApp6FromSL">Generate Appendix 6 (SL)</button>
+            </div>
+          </div>
+          <div class="tx-filters-bar">
+            <input type="text" class="tx-input" id="slFilterCode" placeholder="Filter by SL Code..." style="min-width:180px;">
+            <input type="text" class="tx-input" id="slFilterGlCode" placeholder="Filter by GL UACS Code..." style="min-width:180px;">
+            <input type="date" class="tx-input" id="slDateFrom">
+            <input type="date" class="tx-input" id="slDateTo">
+          </div>
+          <div class="tx-table-card">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>SL Code</th>
+                  <th>Account Of</th>
+                  <th>GL Code</th>
+                  <th>Ref. Doc No.</th>
+                  <th style="text-align:right;">Debit</th>
+                  <th style="text-align:right;">Credit</th>
+                  <th style="text-align:right;">Balance</th>
+                </tr>
+              </thead>
+              <tbody id="slTableBody">
+                <tr><td colspan="8" style="text-align:center; padding:30px; color:#64748b;">No posted subsidiary ledger entries found.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Liquidation Report Database Panel -->
+        <div class="tx-panel" id="lrLedgerView">
+          <div class="tx-header-bar">
+            <div>
+              <h2>Liquidation Report (Database Records)</h2>
+              <p>Pulls Appendix 44 Liquidation Reports directly from your Supabase transactions</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline" id="btnRefreshLR">Refresh</button>
+              <button class="btn btn-success" id="btnGenerateApp44FromLR">Generate App. 44 (Latest)</button>
+            </div>
+          </div>
+          <div class="tx-table-card">
+            <div class="tx-table-wrap">
+              <table class="tx-table">
+                <thead>
+                  <tr>
+                    <th>Serial No.</th>
+                    <th>Date</th>
+                    <th>Claimant</th>
+                    <th>Description / Purpose</th>
+                    <th style="text-align:right;">Cash Advance</th>
+                    <th style="text-align:right;">Total Spent</th>
+                    <th style="text-align:right;">Refund / Reimburse</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="lrTableBody">
+                  <tr><td colspan="9" style="text-align:center; padding:30px; color:#64748b;">Loading Liquidation Reports...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inventory Management Panel -->
+        <div class="tx-panel" id="inventoryView">
+          <div class="tx-header-bar">
+            <div>
+              <h2>Inventory Management (Supplies Ledger &amp; Stock Cards)</h2>
+              <p>Track Appendices 57 &amp; 58 inventory receipts, issuances, and balances</p>
+            </div>
+            <button class="btn btn-outline" id="btnRefreshInventory">Refresh</button>
+          </div>
+          <div class="tx-table-card">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>Document No.</th>
+                  <th>Appendix</th>
+                  <th>Date</th>
+                  <th>Item / Description</th>
+                  <th style="text-align:right;">Total Value</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody">
+                <tr><td colspan="7" style="text-align:center; padding:30px; color:#64748b;">Loading inventory records...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Approval Center Panel -->
+        <div class="tx-panel" id="approvalsCenterView">
+          <div class="tx-header-bar">
+            <div>
+              <h2>Approval &amp; Posting Center</h2>
+              <p>Review, approve, reject, and post submitted accounting transactions</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <select class="tx-select" id="approvalQueueFilter">
+                <option value="all_workflow" selected>All Actionable (Draft / Submitted / Review / Approved / Rejected)</option>
+                <option value="pending">Pending Approval (Submitted / Under Review / Approved)</option>
+                <option value="Draft">Drafts (Ready to Submit)</option>
+                <option value="Submitted">Submitted Only</option>
+                <option value="Under Review">Under Review Only</option>
+                <option value="Approved">Approved (Ready to Post)</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+              <button class="btn btn-outline" id="btnRefreshApprovals">Refresh Queue</button>
+            </div>
+          </div>
+
+          <div class="tx-table-card">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>Document No.</th>
+                  <th>Type</th>
+                  <th>Date</th>
+                  <th>Entity / Payee</th>
+                  <th>Description</th>
+                  <th style="text-align:right;">Amount</th>
+                  <th>Status</th>
+                  <th>Workflow</th>
+                </tr>
+              </thead>
+              <tbody id="approvalsTableBody">
+                <tr><td colspan="8" style="text-align:center; padding:30px; color:#64748b;">Loading approval queue...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Centralized Transaction Management Panel -->
+        <div class="tx-panel" id="txManagementView">
+          <div class="tx-header-bar">
+            <div>
+              <h2>Centralized Transaction Management</h2>
+              <p>Database-first accounting transactions backed by Supabase PostgreSQL</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-outline" id="btnRefreshTransactions">Refresh</button>
+              <button class="btn btn-success" id="btnNewTransaction">+ New Transaction</button>
+            </div>
+          </div>
+
+          <div class="tx-filters-bar">
+            <input type="text" class="tx-input" id="txSearchInput" placeholder="Search Doc No., Payee, Description..." style="min-width: 240px; flex: 1;">
+            <select class="tx-select" id="txFilterType">
+              <option value="">All Document Types</option>
+              <option value="app32_dv">Disbursement Voucher (App. 32)</option>
+              <option value="app36_jev">Journal Entry Voucher (App. 36)</option>
+              <option value="app44_lr">Liquidation Report (App. 44)</option>
+              <option value="app60_pr">Purchase Request (App. 60)</option>
+              <option value="app61_po">Purchase Order (App. 61)</option>
+              <option value="app57_slc">Supplies Ledger Card (App. 57)</option>
+              <option value="app58_sc">Stock Card (App. 58)</option>
+              <option value="app5_gl">General Ledger (App. 5)</option>
+              <option value="app6_sl">Subsidiary Ledger (App. 6)</option>
+            </select>
+            <select class="tx-select" id="txFilterStatus">
+              <option value="">All Statuses</option>
+              <option value="Draft">Draft</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Approved">Approved</option>
+              <option value="Posted">Posted</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <select class="tx-select" id="txFilterYear">
+              <option value="">All Years</option>
+              <option value="2026" selected>FY 2026</option>
+              <option value="2025">FY 2025</option>
+            </select>
+            <button type="button" class="btn btn-outline" id="btnTxClearFilters" style="padding:5px 10px; font-size:8pt;">Clear Filters</button>
+          </div>
+          <div class="active-filters-bar" id="txActiveFilters"></div>
+
+          <div class="tx-table-card">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>Document No.</th>
+                  <th>Type</th>
+                  <th>Date</th>
+                  <th>Payee / Supplier</th>
+                  <th>Description</th>
+                  <th style="text-align:right;">Total Amount</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="txTableBody">
+                <tr><td colspan="8" style="text-align:center; padding:30px; color:#64748b;">Loading transactions...</td></tr>
+              </tbody>
+            </table>
+            <div class="tx-pagination" id="txPaginationBar">
+              <span id="txPageInfo">Page 1 of 1 (0 records)</span>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-outline" id="btnTxPrevPage" style="padding:4px 10px;">&laquo; Prev</button>
+                <button class="btn btn-outline" id="btnTxNextPage" style="padding:4px 10px;">Next &raquo;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Application Status Bar -->
+        <footer class="app-statusbar">
+          <div>
+            <span>Status: </span><strong id="statusMessage">System Ready</strong>
+          </div>
+          <div>
+            Standard Government Accounting Manual (GAM) for NGAs &bull; Commission on Audit (COA)
+          </div>
+        </footer>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- =========================================================================
+       MODALS
+       ========================================================================= -->
+
+  <!-- MODAL: SAVED RECORDS -->
+  <div class="modal-backdrop" id="recordsModal">
+    <div class="modal-container" style="max-width: 720px;">
+      <div class="modal-header">
+        <h3>📋 Saved Form Records Database</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button class="modal-tab-btn active" id="tabCloudRecords">☁️ Supabase Cloud Database</button>
+          <button class="modal-tab-btn" id="tabLocalRecords">💾 Local Offline Storage</button>
+        </div>
+        <div id="savedRecordsList">
+          <!-- Records list populated via JS -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SUPABASE SQL QUERY -->
+  <div class="modal-backdrop" id="sqlModal">
+    <div class="modal-container" style="max-width: 750px;">
+      <div class="modal-header">
+        <h3>📜 Supabase SQL Query &amp; Table Setup</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 8px;">
+          Copy and run this SQL query in your <strong>Supabase Dashboard &gt; SQL Editor</strong> to create all tables, indexes, RLS security policies, and seed sample data:
+        </p>
+        <div style="margin-bottom: 10px; display: flex; gap: 10px;">
+          <button class="btn btn-primary" id="btnCopySql">📋 Copy SQL to Clipboard</button>
+          <a class="btn btn-outline" href="https://supabase.com/dashboard/project/kfbolysjloxvauqrxtye/sql/new" target="_blank" rel="noopener">
+            🚀 Open Supabase SQL Editor
+          </a>
+        </div>
+        <textarea id="sqlSchemaContent" style="width: 100%; height: 320px; font-family: Consolas, monospace; font-size: 8.5pt; padding: 10px; background: #1e293b; color: #f8fafc; border-radius: 6px; box-sizing: border-box;" readonly></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BACKUP & RESTORE (JSON EXPORT/IMPORT) -->
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal-container" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3>🔄 Backup &amp; Restore Records</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h4 style="margin-bottom: 6px;">Export System Backup (JSON)</h4>
+        <p style="color: #666; margin-bottom: 10px;">Download your saved forms as a JSON file or copy the raw JSON data below:</p>
+        <textarea id="exportJsonText" style="width: 100%; height: 110px; font-family: monospace; font-size: 8.5pt; padding: 6px; box-sizing: border-box;" readonly></textarea>
+        <div style="margin-top: 8px; margin-bottom: 20px;">
+          <button class="btn btn-primary" id="btnDownloadBackup">📥 Download Backup File (.json)</button>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid #dee2e6; margin: 15px 0;">
+
+        <h4 style="margin-bottom: 6px;">Restore / Import Backup</h4>
+        <p style="color: #666; margin-bottom: 10px;">Paste JSON backup code here to restore previously saved records:</p>
+        <textarea id="importJsonText" placeholder='Paste {"system": "COA / GAM...", "records": [...]}' style="width: 100%; height: 90px; font-family: monospace; font-size: 8.5pt; padding: 6px; box-sizing: border-box;"></textarea>
+        <div style="margin-top: 8px;">
+          <button class="btn btn-success" id="btnImportBackup">📤 Import Records</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CENTRALIZED TRANSACTION ENTRY / EDITOR -->
+  <div class="modal-backdrop" id="txEntryModal">
+    <div class="modal-container" style="max-width: 920px; width: 95%;">
+      <div class="modal-header">
+        <h3 id="txModalTitle">New Accounting Transaction</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" style="max-height: 75vh; overflow-y: auto;">
+        <input type="hidden" id="txEditId" value="">
+
+        <div class="tx-modal-grid">
+          <div class="tx-field-group">
+            <label>Transaction Type (COA / GAM)</label>
+            <select class="tx-select" id="txFormId">
+              <option value="app32_dv">Appendix 32 — Disbursement Voucher</option>
+              <option value="app36_jev">Appendix 36 — Journal Entry Voucher</option>
+              <option value="app44_lr">Appendix 44 — Liquidation Report</option>
+              <option value="app60_pr">Appendix 60 — Purchase Request</option>
+              <option value="app61_po">Appendix 61 — Purchase Order</option>
+              <option value="app57_slc">Appendix 57 — Supplies Ledger Card</option>
+              <option value="app58_sc">Appendix 58 — Stock Card</option>
+              <option value="app5_gl">Appendix 5 — General Ledger</option>
+              <option value="app6_sl">Appendix 6 — Subsidiary Ledger</option>
+            </select>
+          </div>
+          <div class="tx-field-group">
+            <label>Document No. (Auto if blank)</label>
+            <input type="text" class="tx-input" id="txDocumentNo" placeholder="Auto-generated on save">
+          </div>
+          <div class="tx-field-group">
+            <label>Transaction Date</label>
+            <input type="date" class="tx-input" id="txDate" required>
+          </div>
+          <div class="tx-field-group">
+            <label>Fiscal Year</label>
+            <input type="number" class="tx-input" id="txFiscalYear" value="2026" min="2020" max="2035">
+          </div>
+        </div>
+
+        <div class="tx-modal-grid">
+          <div class="tx-field-group">
+            <label>Entity / Agency Name *</label>
+            <input type="text" class="tx-input" id="txEntityName" placeholder="e.g. Bataan Peninsula State University">
+          </div>
+          <div class="tx-field-group">
+            <label>Fund Cluster</label>
+            <select class="tx-select" id="txFundCluster">
+              <option value="01 - Regular Agency Fund">01 - Regular Agency Fund</option>
+              <option value="02 - Foreign Assisted Projects Fund">02 - Foreign Assisted Projects Fund</option>
+              <option value="03 - Special Account - Locally Funded">03 - Special Account - Locally Funded</option>
+              <option value="05 - Internally Generated Funds">05 - Internally Generated Funds</option>
+              <option value="06 - Business Related Funds">06 - Business Related Funds</option>
+              <option value="07 - Trust Receipts">07 - Trust Receipts</option>
+            </select>
+          </div>
+          <div class="tx-field-group">
+            <label>Department / Office</label>
+            <input type="text" class="tx-input" id="txDepartment" placeholder="e.g. Accounting Division">
+          </div>
+          <div class="tx-field-group">
+            <label>Responsibility Center Code</label>
+            <input type="text" class="tx-input" id="txRespCenter" placeholder="e.g. 10-001-0300003">
+          </div>
+        </div>
+
+        <div class="tx-modal-grid">
+          <div class="tx-field-group">
+            <label>Payee / Supplier / Claimant</label>
+            <input type="text" class="tx-input" id="txPayee" placeholder="Payee, Supplier, or Employee Name">
+          </div>
+          <div class="tx-field-group" style="grid-column: span 2;">
+            <label>Description / Purpose *</label>
+            <input type="text" class="tx-input" id="txDescription" placeholder="Purpose or nature of transaction">
+          </div>
+        </div>
+
+        <!-- Type-Specific Metadata Section -->
+        <div id="txMetadataSection" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px 12px; margin-bottom:14px;"></div>
+
+        <!-- Line Items Section -->
+        <div id="txItemsSection" style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:9pt; color:#0f172a;">Line Items / Particulars</strong>
+            <button type="button" class="btn btn-outline" id="btnTxAddItem" style="padding:3px 10px; font-size:8pt;">+ Add Item</button>
+          </div>
+          <table class="tx-subtable">
+            <thead>
+              <tr>
+                <th style="width:12%;">Unit</th>
+                <th>Description / Particulars</th>
+                <th style="width:12%;">Qty</th>
+                <th style="width:16%;">Unit Cost</th>
+                <th style="width:16%; text-align:right;">Total</th>
+                <th style="width:36px;"></th>
+              </tr>
+            </thead>
+            <tbody id="txItemsBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Accounting Entries Section -->
+        <div id="txEntriesSection" style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong style="font-size:9pt; color:#0f172a;">Accounting Entries (Debit / Credit)</strong>
+              <span id="txBalanceBadge" style="margin-left:10px; font-size:8.5pt; font-weight:700;"></span>
+            </div>
+            <button type="button" class="btn btn-outline" id="btnTxAddEntry" style="padding:3px 10px; font-size:8pt;">+ Add Entry</button>
+          </div>
+          <table class="tx-subtable">
+            <thead>
+              <tr>
+                <th style="width:20%;">UACS Code (GL)</th>
+                <th>Account Title</th>
+                <th style="width:16%;">SL Code (Sub)</th>
+                <th style="width:14%;">Debit</th>
+                <th style="width:14%;">Credit</th>
+                <th style="width:36px;"></th>
+              </tr>
+            </thead>
+            <tbody id="txEntriesBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <div id="txTotalSummary" style="font-weight:700; color:#0f172a; font-size:10pt;">Total: ₱ 0.00</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline" data-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" id="btnTxSaveDraft">Save Draft</button>
+          <button class="btn btn-warning" id="btnTxSaveAndSubmit">Save &amp; Submit for Approval</button>
+          <button class="btn btn-success" id="btnTxSaveAndForm">Save &amp; Generate Form</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TRANSACTION DETAIL, WORKFLOW & APPROVAL HISTORY -->
+  <div class="modal-backdrop" id="txDetailModal">
+    <div class="modal-container" style="max-width: 860px; width: 95%;">
+      <div class="modal-header">
+        <h3 id="txDetailTitle">Transaction Details</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="txDetailBody" style="max-height: 75vh; overflow-y: auto;">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="modal-footer" id="txDetailFooter" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+        <div id="txWorkflowActions" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+        <button class="btn btn-outline" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ACCESSIBLE CONFIRMATION / REASON DIALOG -->
+  <div class="modal-backdrop" id="confirmActionModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-container" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle">Confirm Action</h3>
+        <button class="modal-close" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" style="font-size:9.5pt; color:#1e293b; margin-bottom:10px;"></p>
+        <div id="confirmModalReasonWrap" style="display:none;">
+          <label for="confirmModalReasonInput" style="display:block; font-size:8pt; font-weight:700; color:#475569; margin-bottom:4px;">Reason / Remarks</label>
+          <textarea id="confirmModalReasonInput" rows="3" class="tx-input" style="width:100%;" placeholder="Enter required reason..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btnConfirmCancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/calculations.js"></script>
+  <script src="js/forms-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/transactions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
